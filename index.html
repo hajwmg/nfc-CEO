@@ -3,23 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mega Medical - CEO 김병장</title>
+    
+    <!-- SNS 공유 설정 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="메가메디칼 김병장 대표이사">
+    <meta property="og:description" content="We Do Your ENT. 메가메디칼 김병장입니다.">
+    <meta property="og:image" content="https://www.megamedical.co.kr/img/common/logo.png">
+
+    <title>Mega Medical - CEO Byung Jang Kim</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
         
         :root {
-            --brand-color: #E64D19; 
-            --brand-dark: #cc3f10;
-            --bg-dark: #000000;
-            --card-bg: #111111;
+            --brand-orange: #F15A24;
+            --brand-blue: #004C97;
+            --text-main: #333333;
         }
 
         body {
             font-family: 'Noto Sans KR', sans-serif;
-            background-color: var(--bg-dark);
-            color: #ffffff;
+            background-color: #f8f9fa;
+            color: var(--text-main);
             margin: 0;
             display: flex;
             justify-content: center;
@@ -30,249 +36,296 @@
         .card-container {
             width: 100%;
             max-width: 400px;
-            background-color: var(--card-bg);
-            border-radius: 1.5rem;
+            background-color: #ffffff;
+            border-radius: 2.5rem;
             overflow: hidden;
-            box-shadow: 0 0 50px rgba(230, 77, 25, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
             position: relative;
+            border: 1px solid #f0f0f0;
         }
 
         .profile-header {
-            background: linear-gradient(135deg, var(--brand-color), #8b2d10);
-            height: 140px;
+            background-color: #ffffff;
+            padding: 50px 24px 60px;
+            text-align: right;
             position: relative;
+            border-bottom: 8px solid var(--brand-orange);
+        }
+
+        /* 언어 전환 토글 */
+        .lang-toggle {
+            position: absolute;
+            top: 20px;
+            left: 24px;
+            display: flex;
+            gap: 4px;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 800;
+            z-index: 10;
+        }
+
+        .lang-btn {
+            padding: 4px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .lang-btn.active {
+            background: var(--brand-orange);
+            color: white;
+        }
+
+        .logo-box {
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
+            align-items: flex-end;
         }
 
-        .profile-header .logo-text {
-            font-weight: 800;
-            letter-spacing: -0.05em;
-            text-transform: lowercase;
+        .logo-top {
+            color: var(--brand-orange);
+            font-weight: 900;
+            font-size: 1.8rem;
+            line-height: 1;
         }
 
-        .profile-header .logo-sub {
-            font-size: 0.7rem;
-            letter-spacing: 0.3em;
-            text-transform: uppercase;
-            opacity: 0.9;
+        .logo-bottom {
+            color: var(--brand-blue);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-top: 2px;
         }
 
-        .avatar-container {
+        .avatar-circle {
             position: absolute;
             bottom: -45px;
+            left: 24px;
             width: 90px;
             height: 90px;
-            background: var(--card-bg);
-            border-radius: 50%;
+            background: white;
+            border-radius: 30px;
             display: flex;
             justify-content: center;
             align-items: center;
-            border: 4px solid var(--bg-dark);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            box-shadow: 0 10px 25px rgba(241, 90, 36, 0.2);
+            border: 3px solid var(--brand-orange);
         }
 
-        .avatar-initials {
-            font-size: 2rem;
-            font-weight: 900;
-            color: var(--brand-color);
+        .avatar-initial {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--brand-orange);
         }
 
         .content {
-            padding: 60px 24px 30px;
-            text-align: center;
-        }
-
-        .btn-action {
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .btn-action:active {
-            transform: scale(0.96);
-        }
-
-        .glass-item {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .glass-item:hover {
-            background: rgba(255, 255, 255, 0.08);
+            padding: 65px 24px 35px;
         }
 
         .brand-btn {
-            background-color: var(--brand-color);
-            box-shadow: 0 6px 20px rgba(230, 77, 25, 0.35);
+            background-color: var(--brand-orange);
+            color: #ffffff;
+            box-shadow: 0 6px 15px rgba(241, 90, 36, 0.3);
+            transition: all 0.2s;
         }
+
+        .brand-btn:active { transform: scale(0.97); }
+
+        .soft-item {
+            background: #FFF9F7;
+            border: 1px solid #FFEBE5;
+            transition: all 0.2s;
+        }
+
+        .soft-item:hover { 
+            border-color: var(--brand-orange);
+            background: white;
+        }
+
+        /* 언어별 가시성 제어 */
+        [data-lang="en"] { display: none; }
 
         #toast {
             visibility: hidden;
-            background-color: var(--brand-color);
+            background-color: #333;
             color: white;
             text-align: center;
             border-radius: 50px;
-            padding: 14px 28px;
+            padding: 12px 24px;
             position: fixed;
             z-index: 100;
             left: 50%;
-            bottom: 40px;
+            bottom: 30px;
             transform: translateX(-50%);
-            font-weight: 600;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
         }
 
-        #toast.show {
-            visibility: visible;
-            animation: fadein 0.4s, fadeout 0.4s 2.6s;
-        }
-
-        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 40px; opacity: 1;} }
-        @keyframes fadeout { from {bottom: 40px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+        #toast.show { visibility: visible; animation: fadein 0.4s, fadeout 0.4s 2.6s; }
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
     </style>
 </head>
 <body>
 
     <div class="card-container mx-4">
-        <!-- Header Section -->
+        <!-- Header -->
         <div class="profile-header">
-            <h2 class="text-4xl logo-text text-white">mega</h2>
-            <p class="logo-sub text-white">medical</p>
-            <div class="avatar-container">
-                <span class="avatar-initials">KBJ</span>
+            <!-- Language Toggle -->
+            <div class="lang-toggle">
+                <div id="btn-ko" class="lang-btn active" onclick="setLanguage('ko')">KR</div>
+                <div id="btn-en" class="lang-btn" onclick="setLanguage('en')">EN</div>
+            </div>
+
+            <div class="logo-box">
+                <span class="logo-top">mega</span>
+                <span class="logo-bottom">MEDICAL</span>
+            </div>
+            <div class="avatar-circle">
+                <span class="avatar-initial">BK</span>
             </div>
         </div>
 
-        <!-- Main Info Section -->
+        <!-- Content -->
         <div class="content">
-            <h1 class="text-3xl font-bold mb-1">김병장</h1>
-            <p class="text-sm text-slate-400 mb-2 uppercase tracking-widest">Byung Jang Kim</p>
-            <p class="text-[#E64D19] font-bold text-lg mb-8">(주)메가메디칼 대표이사</p>
+            <div class="mb-10">
+                <h1 class="text-3xl font-extrabold text-slate-800 flex items-baseline gap-2">
+                    <span data-lang="ko">김병장</span>
+                    <span data-lang="en">Byung Jang Kim</span>
+                    <span class="text-lg font-normal text-slate-400" data-lang="ko">Byung Jang Kim</span>
+                </h1>
+                <p class="text-sm font-bold text-orange-600 mt-1">
+                    <span data-lang="ko">(주)메가메디칼 | 대표이사 CEO</span>
+                    <span data-lang="en">Mega Medical Co., Ltd. | CEO</span>
+                </p>
+                <div class="h-1.5 w-12 bg-[#F15A24] mt-4 rounded-full"></div>
+            </div>
 
-            <!-- CTA Actions -->
-            <div class="space-y-3 mb-8">
-                <button onclick="downloadVCard()" class="btn-action w-full brand-btn text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-3 text-lg">
-                    <i class="fa-solid fa-user-plus"></i> 연락처 저장하기
+            <!-- Actions -->
+            <div class="space-y-4 mb-10">
+                <button onclick="downloadVCard()" class="w-full brand-btn py-4.5 rounded-2xl font-bold flex items-center justify-center gap-3 text-lg">
+                    <i class="fa-solid fa-address-book"></i> 
+                    <span data-lang="ko">연락처 저장하기</span>
+                    <span data-lang="en">Save Contact</span>
                 </button>
                 
                 <div class="grid grid-cols-2 gap-3">
-                    <a href="tel:01053065802" class="btn-action glass-item py-4 rounded-2xl flex flex-col items-center justify-center gap-1">
-                        <i class="fa-solid fa-phone text-[#E64D19] text-xl"></i>
-                        <span class="text-xs font-semibold text-slate-300">전화 연결</span>
+                    <a href="tel:01053065802" class="soft-item py-4 rounded-2xl flex flex-col items-center justify-center gap-1 group">
+                        <i class="fa-solid fa-phone text-[#F15A24] text-xl group-hover:scale-110 transition-transform"></i>
+                        <span class="text-xs font-bold text-slate-600" data-lang="ko">직통 전화</span>
+                        <span class="text-xs font-bold text-slate-600" data-lang="en">Direct Call</span>
                     </a>
-                    <a href="mailto:bjkim@megamedical.co.kr" class="btn-action glass-item py-4 rounded-2xl flex flex-col items-center justify-center gap-1">
-                        <i class="fa-solid fa-envelope text-[#E64D19] text-xl"></i>
-                        <span class="text-xs font-semibold text-slate-300">메일 발송</span>
+                    <a href="mailto:bjkim@megamedical.co.kr" class="soft-item py-4 rounded-2xl flex flex-col items-center justify-center gap-1 group">
+                        <i class="fa-solid fa-envelope text-[#F15A24] text-xl group-hover:scale-110 transition-transform"></i>
+                        <span class="text-xs font-bold text-slate-600" data-lang="ko">이메일</span>
+                        <span class="text-xs font-bold text-slate-600" data-lang="en">Email</span>
                     </a>
                 </div>
             </div>
 
-            <!-- Links Section -->
-            <div class="grid grid-cols-1 gap-3 mb-8">
-                <a href="https://shop.megamedical.co.kr/" target="_blank" rel="noopener noreferrer" class="btn-action glass-item p-4 rounded-2xl flex items-center justify-between group">
-                    <div class="flex items-center gap-4">
-                        <div class="bg-white/5 p-3 rounded-xl group-hover:bg-[#E64D19]/20 transition-colors">
-                            <i class="fa-solid fa-shopping-bag text-[#E64D19]"></i>
-                        </div>
-                        <div class="text-left">
-                            <p class="text-sm font-bold">Mega Mall (자사몰)</p>
-                            <p class="text-[11px] text-slate-500">shop.megamedical.co.kr</p>
-                        </div>
+            <!-- Website Link -->
+            <div class="mb-10">
+                <a href="http://www.megamedical.co.kr" target="_blank" class="flex items-center justify-between p-4 rounded-2xl border border-dashed border-orange-200 bg-orange-50/30 hover:bg-orange-50 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-globe text-orange-500"></i>
+                        <span class="text-sm font-bold text-slate-700">
+                            <span data-lang="ko">공식 홈페이지</span>
+                            <span data-lang="en">Official Website</span>
+                        </span>
                     </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-700"></i>
-                </a>
-
-                <a href="https://www.megamedical.co.kr" target="_blank" rel="noopener noreferrer" class="btn-action glass-item p-4 rounded-2xl flex items-center justify-between group">
-                    <div class="flex items-center gap-4">
-                        <div class="bg-white/5 p-3 rounded-xl group-hover:bg-[#E64D19]/20 transition-colors">
-                            <i class="fa-solid fa-house text-[#E64D19]"></i>
-                        </div>
-                        <div class="text-left">
-                            <p class="text-sm font-bold">Official Website</p>
-                            <p class="text-[11px] text-slate-500">www.megamedical.co.kr</p>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-700"></i>
+                    <i class="fa-solid fa-chevron-right text-xs text-orange-300"></i>
                 </a>
             </div>
 
-            <!-- Location Section -->
-            <div class="text-left space-y-4 bg-white/[0.02] p-4 rounded-2xl border border-white/5">
-                <div class="flex gap-4">
-                    <i class="fa-solid fa-map-pin text-[#E64D19] mt-1"></i>
+            <!-- HQ Info -->
+            <div class="space-y-5">
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center flex-shrink-0 border border-slate-100">
+                        <i class="fa-solid fa-location-dot text-orange-500 text-sm"></i>
+                    </div>
                     <div>
-                        <p class="text-[10px] text-slate-500 font-black uppercase tracking-tighter">Seoul Office</p>
-                        <p class="text-xs text-slate-300 leading-tight">서울시 강남구 봉은사로 439 CC빌딩 5층</p>
+                        <p class="text-[10px] text-orange-400 font-bold uppercase tracking-widest">Headquarter (HQ)</p>
+                        <p class="text-sm text-slate-700 font-medium leading-tight">
+                            <span data-lang="ko">강원특별자치도 원주시 동화공단로 110-1</span>
+                            <span data-lang="en">110-1, Donghwagongdan-ro, Munmak-eup, Wonju-si, Gangwon-do</span>
+                        </p>
                     </div>
                 </div>
-                <div class="flex gap-4">
-                    <i class="fa-solid fa-industry text-[#E64D19] mt-1"></i>
+
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center flex-shrink-0 border border-slate-100">
+                        <i class="fa-solid fa-tty text-slate-400 text-sm"></i>
+                    </div>
                     <div>
-                        <p class="text-[10px] text-slate-500 font-black uppercase tracking-tighter">Headquarter (HQ)</p>
-                        <p class="text-xs text-slate-300 leading-tight">강원특별자치도 원주시 동화공단로 110-1</p>
+                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Office / Fax</p>
+                        <p class="text-sm text-slate-600">T. 070-7704-9590 / F. 02-3661-0120</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Footer Details -->
-            <div class="mt-8 pt-6 border-t border-white/10 text-[11px] text-slate-500 space-y-1">
-                <div class="flex justify-between">
-                    <span><strong>TEL</strong> 070-7704-9590</span>
-                    <span><strong>FAX</strong> 02-3661-0120</span>
-                </div>
-                <div class="text-center pt-2">
-                    <span class="text-slate-400"><strong>MOBILE</strong> 010-5306-5802</span>
-                </div>
+            <!-- Footer -->
+            <div class="mt-14 text-center">
+                <p class="text-[10px] text-slate-300 tracking-[0.2em] uppercase font-bold">We Do Your ENT / Mega Medical</p>
             </div>
         </div>
     </div>
 
-    <div id="toast">연락처를 저장할 준비가 되었습니다.</div>
+    <div id="toast">
+        <span data-lang="ko">연락처를 저장할 수 있습니다.</span>
+        <span data-lang="en">Contact info ready to save.</span>
+    </div>
 
     <script>
+        function setLanguage(lang) {
+            // 버튼 상태
+            document.getElementById('btn-ko').classList.toggle('active', lang === 'ko');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+            // 텍스트 전환
+            const koElements = document.querySelectorAll('[data-lang="ko"]');
+            const enElements = document.querySelectorAll('[data-lang="en"]');
+
+            if (lang === 'en') {
+                koElements.forEach(el => el.style.display = 'none');
+                enElements.forEach(el => el.style.display = 'inline-block');
+            } else {
+                koElements.forEach(el => el.style.display = 'inline-block');
+                enElements.forEach(el => el.style.display = 'none');
+            }
+        }
+
         function downloadVCard() {
-            // vCard 3.0 with UTF-8 support for better mobile compatibility
             const vCardData = [
-                "BEGIN:VCARD",
-                "VERSION:3.0",
+                "BEGIN:VCARD", "VERSION:3.0",
                 "N;CHARSET=UTF-8:김;병장;;;",
-                "FN;CHARSET=UTF-8:김병장",
-                "ORG;CHARSET=UTF-8:(주)메가메디칼",
-                "TITLE;CHARSET=UTF-8:대표이사 / CEO",
-                "TEL;TYPE=CELL,VOICE:010-5306-5802",
-                "TEL;TYPE=WORK,VOICE:070-7704-9590",
-                "TEL;TYPE=WORK,FAX:02-3661-0120",
-                "EMAIL;TYPE=PREF,INTERNET:bjkim@megamedical.co.kr",
-                "URL;TYPE=WORK:https://www.megamedical.co.kr",
-                "ADR;TYPE=WORK;CHARSET=UTF-8:;;5F, CC Bldg, 439, Bongeunsa-ro;Gangnam-gu;Seoul;06103;Korea",
-                "REV:" + new Date().toISOString(),
+                "FN;CHARSET=UTF-8:김병장 (Byung Jang Kim)",
+                "ORG;CHARSET=UTF-8:(주)메가메디칼 Mega Medical",
+                "TITLE;CHARSET=UTF-8:CEO",
+                "TEL;TYPE=CELL:010-5306-5802",
+                "TEL;TYPE=WORK:070-7704-9590",
+                "EMAIL:bjkim@megamedical.co.kr",
+                "ADR;TYPE=WORK;CHARSET=UTF-8:;;110-1, Donghwagongdan-ro, Munmak-eup;Wonju-si;Gangwon-do;26365;Korea",
+                "URL:http://www.megamedical.co.kr",
                 "END:VCARD"
             ].join("\r\n");
 
             const blob = new Blob([vCardData], { type: 'text/vcard;charset=utf-8' });
             const url = window.URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.style.display = 'none';
-            a.href = url;
-            a.download = '김병장_메가메디칼.vcf';
-            document.body.appendChild(a);
-            a.click();
-            
-            setTimeout(() => {
-                window.URL.revokeObjectURL(url);
-                document.body.removeChild(a);
-            }, 100);
-            
+            a.href = url; a.download = 'CEO_김병장_메가메디칼.vcf';
+            document.body.appendChild(a); a.click();
+            document.body.removeChild(a);
             showToast();
         }
-
         function showToast() {
             const toast = document.getElementById("toast");
             toast.className = "show";
-            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+            setTimeout(() => { toast.className = ""; }, 3000);
         }
+
+        // 초기 언어 설정 (Korean)
+        setLanguage('ko');
     </script>
 </body>
 </html>
