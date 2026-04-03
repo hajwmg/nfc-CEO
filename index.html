@@ -20,11 +20,12 @@
             --brand-orange: #F15A24;
             --brand-blue: #004C97;
             --text-main: #333333;
+            --whatsapp-green: #25D366;
         }
 
         body {
             font-family: 'Noto Sans KR', sans-serif;
-            background-color: #f8f9fa;
+            background-color: #f0f2f5;
             color: var(--text-main);
             margin: 0;
             display: flex;
@@ -39,9 +40,9 @@
             background-color: #ffffff;
             border-radius: 2.5rem;
             overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
             position: relative;
-            border: 1px solid #f0f0f0;
+            border: 1px solid #eef0f2;
         }
 
         .profile-header {
@@ -52,7 +53,6 @@
             border-bottom: 8px solid var(--brand-orange);
         }
 
-        /* 언어 전환 토글 */
         .lang-toggle {
             position: absolute;
             top: 20px;
@@ -138,11 +138,40 @@
             background: #FFF9F7;
             border: 1px solid #FFEBE5;
             transition: all 0.2s;
+            cursor: pointer;
         }
 
         .soft-item:hover { 
             border-color: var(--brand-orange);
             background: white;
+        }
+
+        /* QR 모달 스타일 */
+        #qr-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 24px;
+            border-radius: 2rem;
+            text-align: center;
+            max-width: 320px;
+            width: 100%;
+            transform: scale(0.9);
+            animation: modalPop 0.3s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalPop {
+            to { transform: scale(1); }
         }
 
         /* 언어별 가시성 제어 */
@@ -204,23 +233,30 @@
 
             <!-- Actions -->
             <div class="space-y-4 mb-10">
-                <button onclick="downloadVCard()" class="w-full brand-btn py-4.5 rounded-2xl font-bold flex items-center justify-center gap-3 text-lg">
+                <button onclick="downloadVCard()" class="w-full brand-btn py-4.5 rounded-2xl font-bold flex items-center justify-center gap-3 text-lg h-14">
                     <i class="fa-solid fa-address-book"></i> 
                     <span data-lang="ko">연락처 저장하기</span>
                     <span data-lang="en">Save Contact</span>
                 </button>
                 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-3 gap-3">
+                    <!-- 1. 직통 전화 -->
                     <a href="tel:01053065802" class="soft-item py-4 rounded-2xl flex flex-col items-center justify-center gap-1 group">
                         <i class="fa-solid fa-phone text-[#F15A24] text-xl group-hover:scale-110 transition-transform"></i>
-                        <span class="text-xs font-bold text-slate-600" data-lang="ko">직통 전화</span>
-                        <span class="text-xs font-bold text-slate-600" data-lang="en">Direct Call</span>
+                        <span class="text-[10px] font-bold text-slate-600" data-lang="ko">직통 전화</span>
+                        <span class="text-[10px] font-bold text-slate-600" data-lang="en">Call</span>
                     </a>
+                    <!-- 2. 이메일 -->
                     <a href="mailto:bjkim@megamedical.co.kr" class="soft-item py-4 rounded-2xl flex flex-col items-center justify-center gap-1 group">
                         <i class="fa-solid fa-envelope text-[#F15A24] text-xl group-hover:scale-110 transition-transform"></i>
-                        <span class="text-xs font-bold text-slate-600" data-lang="ko">이메일</span>
-                        <span class="text-xs font-bold text-slate-600" data-lang="en">Email</span>
+                        <span class="text-[10px] font-bold text-slate-600" data-lang="ko">이메일</span>
+                        <span class="text-[10px] font-bold text-slate-600" data-lang="en">Email</span>
                     </a>
+                    <!-- 3. WhatsApp (이메일 오른쪽으로 이동) -->
+                    <div onclick="toggleQR(true)" class="soft-item py-4 rounded-2xl flex flex-col items-center justify-center gap-1 group">
+                        <i class="fa-brands fa-whatsapp text-[#25D366] text-2xl group-hover:scale-110 transition-transform"></i>
+                        <span class="text-[10px] font-bold text-slate-600">WhatsApp</span>
+                    </div>
                 </div>
             </div>
 
@@ -252,22 +288,36 @@
                         </p>
                     </div>
                 </div>
-
-                <div class="flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center flex-shrink-0 border border-slate-100">
-                        <i class="fa-solid fa-tty text-slate-400 text-sm"></i>
-                    </div>
-                    <div>
-                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Office / Fax</p>
-                        <p class="text-sm text-slate-600">T. 070-7704-9590 / F. 02-3661-0120</p>
-                    </div>
-                </div>
             </div>
 
             <!-- Footer -->
             <div class="mt-14 text-center">
                 <p class="text-[10px] text-slate-300 tracking-[0.2em] uppercase font-bold">We Do Your ENT / Mega Medical</p>
             </div>
+        </div>
+    </div>
+
+    <!-- QR Modal Overlay -->
+    <div id="qr-modal" onclick="toggleQR(false)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-lg font-bold text-slate-800">WhatsApp QR</h2>
+                <button onclick="toggleQR(false)" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <!-- 업로드하신 이미지를 연결합니다 -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 mb-4">
+                <img src="CEO_QR.png" alt="WhatsApp QR" class="w-full h-auto rounded-lg shadow-sm mx-auto max-w-[240px]">
+            </div>
+            <p class="text-xs text-slate-500 mb-6">
+                <span data-lang="ko">QR 코드를 스캔하여 바로 대화하세요.</span>
+                <span data-lang="en">Scan QR code to start a chat.</span>
+            </p>
+            <button onclick="toggleQR(false)" class="w-full bg-slate-100 py-3 rounded-xl font-bold text-slate-600 hover:bg-slate-200 transition-colors">
+                <span data-lang="ko">닫기</span>
+                <span data-lang="en">Close</span>
+            </button>
         </div>
     </div>
 
@@ -278,11 +328,9 @@
 
     <script>
         function setLanguage(lang) {
-            // 버튼 상태
             document.getElementById('btn-ko').classList.toggle('active', lang === 'ko');
             document.getElementById('btn-en').classList.toggle('active', lang === 'en');
 
-            // 텍스트 전환
             const koElements = document.querySelectorAll('[data-lang="ko"]');
             const enElements = document.querySelectorAll('[data-lang="en"]');
 
@@ -293,6 +341,11 @@
                 koElements.forEach(el => el.style.display = 'inline-block');
                 enElements.forEach(el => el.style.display = 'none');
             }
+        }
+
+        function toggleQR(show) {
+            const modal = document.getElementById('qr-modal');
+            modal.style.display = show ? 'flex' : 'none';
         }
 
         function downloadVCard() {
@@ -318,13 +371,13 @@
             document.body.removeChild(a);
             showToast();
         }
+
         function showToast() {
             const toast = document.getElementById("toast");
             toast.className = "show";
             setTimeout(() => { toast.className = ""; }, 3000);
         }
 
-        // 초기 언어 설정 (Korean)
         setLanguage('ko');
     </script>
 </body>
